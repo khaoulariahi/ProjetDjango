@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<p> voulez-vous supprimer la conférence {{object.name}} ?</p>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">oui</button>
+    <a href="{% url 'conference_liste' %}">non</a>
+    </form>
+{% endblock %}

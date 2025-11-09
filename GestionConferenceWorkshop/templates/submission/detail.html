@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Détails de la soumission: {{ submission.title }}</h2>
+
+  <p><strong>Résumé:</strong> {{ submission.abstract }}</p>
+  <p><strong>Mots-clés:</strong> {{ submission.keywords }}</p>
+  <p><strong>Statut:</strong> {{ submission.status }}</p>
+  <p><strong>Conférence associée:</strong> {{ submission.conference.name }}</p>
+  <p><strong>Auteur:</strong> {{ submission.user.username }}</p>
+
+  <p><strong>Article PDF:</strong></p>
+  <a href="{{ submission.paper.url }}" download>Télécharger le PDF</a>
+  
+{% endblock %}

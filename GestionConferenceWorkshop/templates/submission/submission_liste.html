@@ -1,0 +1,16 @@
+<h2>Soumissions pour la conférence: {{ conference.name }}</h2>
+
+{% if submissions %}
+  <ul>
+    {% for submission in submissions %}
+      <li>{{ submission.title }} - {{ submission.status }}</li>
+      <a href="{% url 'submission_details' conference_id=conference.pk pk=submission.submission_id %}">Voir les détails</a>
+       <!-- Lien pour modifier la soumission -->
+        {% if submission.status != 'accepted' and submission.status != 'rejected' %}
+          <a href="{% url 'submission_edit' conference_id=conference.conference_id pk=submission.submission_id %}">Modifier</a>
+        {% endif %}
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Aucune soumission trouvée.</p>
+{% endif %}
